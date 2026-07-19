@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebić Coaching — Prijava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-card:#141414;
+    --bg-card-hover:#1c1c1c;
+    --green:#8CFF1A;
+    --green-dim:#5fb812;
+    --green-glow:rgba(140,255,26,0.18);
+    --white:#f5f5f5;
+    --gray:#8a8a8a;
+    --border:#262626;
+    --danger:#ff4d4d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(140,255,26,0.05), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(140,255,26,0.04), transparent 40%);
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    width:100%;
+    max-width:560px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .brand-mark{
+    width:36px;height:36px;
+    border:2px solid var(--green);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:20px;
+    color:var(--green);
+    flex-shrink:0;
+  }
+  .brand-text{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px;
+    letter-spacing:1px;
+    line-height:1;
+  }
+  .brand-text span{color:var(--green);}
+  .brand-name{
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--gray);
+    text-transform:uppercase;
+    margin-bottom:2px;
+  }
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px 28px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg, transparent, var(--green-glow), transparent);
+  }
+
+  /* progress: barbell loader */
+  .progress-wrap{
+    margin-bottom:30px;
+  }
+  .progress-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:12px;
+    font-size:12px;
+    color:var(--gray);
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .progress-meta strong{color:var(--green);font-weight:600;}
+  .barbell{
+    display:flex;align-items:center;gap:2px;height:22px;
+  }
+  .barbell .cap{
+    width:8px;height:22px;background:var(--border);border-radius:2px;flex-shrink:0;
+    transition:background .3s ease;
+  }
+  .barbell .cap.on{background:var(--green);box-shadow:0 0 10px var(--green-glow);}
+  .barbell .bar-track{
+    flex:1;height:6px;background:var(--border);border-radius:3px;position:relative;overflow:hidden;
+  }
+  .barbell .bar-fill{
+    position:absolute;top:0;left:0;height:100%;
+    background:linear-gradient(90deg, var(--green-dim), var(--green));
+    border-radius:3px;
+    transition:width .4s cubic-bezier(.4,0,.2,1);
+  }
+  .barbell .plate{
+    width:14px;height:22px;background:var(--border);border-radius:3px;flex-shrink:0;
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .barbell .plate.on{background:var(--green);box-shadow:0 0 10px var(--green-glow);}
+
+  .step{display:none;animation:fadeIn .35s ease;}
+  .step.active{display:block;}
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .q-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:28px;
+    letter-spacing:0.5px;
+    line-height:1.15;
+    margin-bottom:6px;
+  }
+  .q-title .accent{color:var(--green);}
+  .q-sub{
+    color:var(--gray);
+    font-size:14px;
+    margin-bottom:22px;
+    line-height:1.4;
+  }
+
+  .options{
+    display:flex;flex-direction:column;gap:10px;
+    margin-bottom:8px;
+  }
+  .options.grid-2{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+  .opt{
+    background:#111;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:500;
+    color:var(--white);
+    transition:all .2s ease;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .opt:hover{border-color:var(--green-dim);background:var(--bg-card-hover);}
+  .opt.selected{
+    border-color:var(--green);
+    background:rgba(140,255,26,0.06);
+    box-shadow:0 0 0 1px var(--green) inset;
+  }
+  .opt .check{
+    width:20px;height:20px;border-radius:50%;
+    border:1.5px solid var(--border);
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+  }
+  .opt.selected .check{background:var(--green);border-color:var(--green);}
+  .opt.selected .check::after{
+    content:'✓';color:#000;font-size:12px;font-weight:700;
+  }
+  .opt .emoji{font-size:20px;margin-right:12px;}
+  .opt-label-wrap{display:flex;align-items:center;flex:1;}
+
+  input[type="text"], input[type="number"], input[type="email"], input[type="tel"]{
+    width:100%;
+    background:#111;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:15px 16px;
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16px;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  input::placeholder{color:#5c5c5c;}
+  input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow);}
+
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;font-size:12px;color:var(--gray);
+    text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;font-weight:600;
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .unit-input{position:relative;}
+  .unit-input span{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    color:var(--gray);font-size:13px;pointer-events:none;
+  }
+
+  .nav-row{
+    display:flex;gap:12px;margin-top:26px;
+  }
+  .btn{
+    flex:1;
+    padding:16px;
+    border-radius:12px;
+    border:none;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    transition:all .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{
+    background:var(--green);
+    color:#0a0a0a;
+  }
+  .btn-primary:hover{background:#a3ff4d;transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-primary:disabled{
+    background:#2a2a2a;color:#666;cursor:not-allowed;transform:none;
+  }
+  .btn-back{
+    flex:0 0 auto;
+    background:transparent;
+    border:1.5px solid var(--border);
+    color:var(--gray);
+    padding:16px 20px;
+  }
+  .btn-back:hover{border-color:var(--gray);color:var(--white);}
+
+  .error-msg{
+    color:var(--danger);
+    font-size:13px;
+    margin-top:8px;
+    display:none;
+  }
+  .error-msg.show{display:block;}
+
+  /* welcome & success screens */
+  .center-panel{text-align:center;}
+  .center-panel .icon-circle{
+    width:64px;height:64px;border-radius:50%;
+    background:rgba(140,255,26,0.08);
+    border:1.5px solid var(--green);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:28px;
+  }
+  .trust-row{
+    display:flex;justify-content:center;gap:22px;margin-top:24px;
+    font-size:12px;color:var(--gray);
+  }
+  .trust-row div{display:flex;align-items:center;gap:6px;}
+  .trust-row .dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+  .footer-note{
+    text-align:center;color:#555;font-size:11px;margin-top:18px;letter-spacing:0.3px;
+  }
+
+  @media (max-width:480px){
+    .card{padding:26px 20px;border-radius:14px;}
+    .q-title{font-size:24px;}
+    .options.grid-2{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">
+    <div class="brand-mark">R</div>
+    <div>
+      <div class="brand-name">PETAR REBIĆ</div>
+      <div class="brand-text">ONLINE <span>COACHING</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span>KORAK <strong id="stepNum">1</strong> / <span id="stepTotal">12</span></span>
+        <strong id="stepPercent">8%</strong>
+      </div>
+      <div class="barbell">
+        <div class="cap" id="capL"></div>
+        <div class="plate" id="plateL"></div>
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill" style="width:8%"></div>
+        </div>
+        <div class="plate" id="plateR"></div>
+        <div class="cap" id="capR"></div>
+      </div>
+    </div>
+
+    <form id="rebicForm">
+
+      <!-- STEP 0: WELCOME -->
+      <div class="step active" data-step="0">
+        <div class="center-panel">
+          <div class="icon-circle">💪</div>
+          <div class="q-title">Spreman/na da promeniš <span class="accent">telo i navike</span>?</div>
+          <div class="q-sub">Popuni kratku prijavu (2 minuta) i Petar će ti lično odgovoriti sa predlogom programa koji odgovara tvom cilju.</div>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-primary" onclick="goNext()">POČNI PRIJAVU →</button>
+        </div>
+        <div class="trust-row">
+          <div><span class="dot"></span>Bez obaveze</div>
+          <div><span class="dot"></span>Odgovor u 24h</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: CILJ -->
+      <div class="step" data-step="1">
+        <div class="q-title">Koji je tvoj <span class="accent">glavni cilj</span>?</div>
+        <div class="q-sub">Izaberi ono što najbolje opisuje šta želiš da postigneš.</div>
+        <div class="options" data-field="cilj">
+          <div class="opt" data-value="Mršavljenje"><div class="opt-label-wrap"><span class="emoji">🔥</span>Mršavljenje / gubitak masti</div><div class="check"></div></div>
+          <div class="opt" data-value="Mišićna masa"><div class="opt-label-wrap"><span class="emoji">🏋️</span>Dobijanje mišićne mase</div><div class="check"></div></div>
+          <div class="opt" data-value="Oblikovanje tela"><div class="opt-label-wrap"><span class="emoji">✨</span>Oblikovanje / definicija tela</div><div class="check"></div></div>
+          <div class="opt" data-value="Kondicija i zdravlje"><div class="opt-label-wrap"><span class="emoji">❤️</span>Kondicija i zdravlje</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: POL -->
+      <div class="step" data-step="2">
+        <div class="q-title">Kojeg si <span class="accent">pola</span>?</div>
+        <div class="q-sub">Ovo nam pomaže da prilagodimo program treninga i ishrane.</div>
+        <div class="options grid-2" data-field="pol">
+          <div class="opt" data-value="Muško"><div class="opt-label-wrap"><span class="emoji">🙋‍♂️</span>Muško</div><div class="check"></div></div>
+          <div class="opt" data-value="Žensko"><div class="opt-label-wrap"><span class="emoji">🙋‍♀️</span>Žensko</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: GODINE -->
+      <div class="step" data-step="3">
+        <div class="q-title">Koliko imaš <span class="accent">godina</span>?</div>
+        <div class="q-sub">Uzrast utiče na intenzitet i strukturu treninga.</div>
+        <div class="field">
+          <input type="number" id="godine" placeholder="npr. 28" min="14" max="90" inputmode="numeric">
+        </div>
+        <div class="error-msg">Unesi ispravan broj godina (14–90).</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: VISINA / TEZINA -->
+      <div class="step" data-step="4">
+        <div class="q-title">Tvoja <span class="accent">visina i težina</span>?</div>
+        <div class="q-sub">Potrebno za precizniji plan ishrane i treninga.</div>
+        <div class="field-row">
+          <div class="field">
+            <label>Visina</label>
+            <div class="unit-input"><input type="number" id="visina" placeholder="175" min="120" max="230"><span>cm</span></div>
+          </div>
+          <div class="field">
+            <label>Težina</label>
+            <div class="unit-input"><input type="number" id="tezina" placeholder="80" min="30" max="250"><span>kg</span></div>
+          </div>
+        </div>
+        <div class="error-msg">Unesi ispravnu visinu i težinu.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: ISKUSTVO -->
+      <div class="step" data-step="5">
+        <div class="q-title">Koliko imaš <span class="accent">iskustva</span> sa treninzima?</div>
+        <div class="q-sub">Bez obzira na nivo, prilagodićemo ti program.</div>
+        <div class="options" data-field="iskustvo">
+          <div class="opt" data-value="Početnik"><div class="opt-label-wrap"><span class="emoji">🌱</span>Početnik — tek počinjem</div><div class="check"></div></div>
+          <div class="opt" data-value="Srednji nivo"><div class="opt-label-wrap"><span class="emoji">💪</span>Srednji nivo — treniram povremeno</div><div class="check"></div></div>
+          <div class="opt" data-value="Napredni"><div class="opt-label-wrap"><span class="emoji">🏆</span>Napredni — treniram redovno godinama</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: NIVO AKTIVNOSTI -->
+      <div class="step" data-step="6">
+        <div class="q-title">Kakav je tvoj <span class="accent">trenutni nivo aktivnosti</span>?</div>
+        <div class="q-sub">Koliko si trenutno fizički aktivan/na u toku nedelje.</div>
+        <div class="options" data-field="aktivnost">
+          <div class="opt" data-value="Sedim većinu dana"><div class="opt-label-wrap"><span class="emoji">🪑</span>Sedim većinu dana, malo kretanja</div><div class="check"></div></div>
+          <div class="opt" data-value="Povremeno aktivan/na"><div class="opt-label-wrap"><span class="emoji">🚶</span>Povremeno aktivan/na (1–2x nedeljno)</div><div class="check"></div></div>
+          <div class="opt" data-value="Redovno aktivan/na"><div class="opt-label-wrap"><span class="emoji">🏃</span>Redovno aktivan/na (3+ puta nedeljno)</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 7: NAJVECI PROBLEM -->
+      <div class="step" data-step="7">
+        <div class="q-title">Šta ti je <span class="accent">najveći problem</span> do sada?</div>
+        <div class="q-sub">Ovo nam pomaže da znamo šta prvo treba rešiti.</div>
+        <div class="options" data-field="problem">
+          <div class="opt" data-value="Nedostatak vremena"><div class="opt-label-wrap"><span class="emoji">⏰</span>Nedostatak vremena</div><div class="check"></div></div>
+          <div class="opt" data-value="Ne znam šta i kako da radim"><div class="opt-label-wrap"><span class="emoji">❓</span>Ne znam šta i kako da radim</div><div class="check"></div></div>
+          <div class="opt" data-value="Nedostatak motivacije"><div class="opt-label-wrap"><span class="emoji">😩</span>Nedostatak motivacije/discipline</div><div class="check"></div></div>
+          <div class="opt" data-value="Loša ishrana"><div class="opt-label-wrap"><span class="emoji">🍔</span>Loša ishrana / prejedanje</div><div class="check"></div></div>
+          <div class="opt" data-value="Nema vidljivog napretka"><div class="opt-label-wrap"><span class="emoji">📉</span>Treniram, ali nema napretka</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 8: ROK -->
+      <div class="step" data-step="8">
+        <div class="q-title">U kom <span class="accent">roku</span> želiš rezultate?</div>
+        <div class="q-sub">Realan rok nam pomaže da postavimo pravi tempo.</div>
+        <div class="options" data-field="rok">
+          <div class="opt" data-value="1-3 meseca"><div class="opt-label-wrap"><span class="emoji">⚡</span>1–3 meseca</div><div class="check"></div></div>
+          <div class="opt" data-value="3-6 meseci"><div class="opt-label-wrap"><span class="emoji">📅</span>3–6 meseci</div><div class="check"></div></div>
+          <div class="opt" data-value="6-12 meseci"><div class="opt-label-wrap"><span class="emoji">🗓️</span>6–12 meseci</div><div class="check"></div></div>
+          <div class="opt" data-value="Nemam fiksan rok"><div class="opt-label-wrap"><span class="emoji">🎯</span>Nemam fiksan rok, tražim dug. promenu</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 9: POVREDE -->
+      <div class="step" data-step="9">
+        <div class="q-title">Imaš li <span class="accent">povrede ili zdravstvena ograničenja</span>?</div>
+        <div class="q-sub">Bitno je da program bude bezbedan za tebe.</div>
+        <div class="options" data-field="povredeIzbor">
+          <div class="opt" data-value="Ne, nemam"><div class="opt-label-wrap"><span class="emoji">✅</span>Ne, nemam nikakva ograničenja</div><div class="check"></div></div>
+          <div class="opt" data-value="Da, imam"><div class="opt-label-wrap"><span class="emoji">⚠️</span>Da, imam (opisaću ukratko)</div><div class="check"></div></div>
+        </div>
+        <div id="povredeDetalj" style="display:none;margin-top:14px;">
+          <div class="field">
+            <label>Kratak opis</label>
+            <input type="text" id="povredeOpis" placeholder="npr. problem sa kolenom, kičmom...">
+          </div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 10: ISHRANA -->
+      <div class="step" data-step="10">
+        <div class="q-title">Kako trenutno izgleda tvoja <span class="accent">ishrana</span>?</div>
+        <div class="q-sub">Ovo nam pomaže da procenimo da li ti treba i plan ishrane.</div>
+        <div class="options" data-field="ishrana">
+          <div class="opt" data-value="Pratim plan ishrane"><div class="opt-label-wrap"><span class="emoji">📋</span>Pratim plan ishrane</div><div class="check"></div></div>
+          <div class="opt" data-value="Jedem zdravo bez plana"><div class="opt-label-wrap"><span class="emoji">🥗</span>Trudim se da jedem zdravo, ali bez plana</div><div class="check"></div></div>
+          <div class="opt" data-value="Nemam kontrolu nad ishranom"><div class="opt-label-wrap"><span class="emoji">🍕</span>Nemam nikakvu kontrolu nad ishranom</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 11: VRSTA COACHINGA -->
+      <div class="step" data-step="11">
+        <div class="q-title">Koja vrsta <span class="accent">coachinga</span> ti odgovara?</div>
+        <div class="q-sub">Petar radi i online i uživo u Đakovu.</div>
+        <div class="options" data-field="coaching">
+          <div class="opt" data-value="Online coaching"><div class="opt-label-wrap"><span class="emoji">💻</span>Online coaching</div><div class="check"></div></div>
+          <div class="opt" data-value="Uživo u teretani"><div class="opt-label-wrap"><span class="emoji">🏋️‍♂️</span>Trening uživo (Đakovo)</div><div class="check"></div></div>
+          <div class="opt" data-value="Nisam siguran/na"><div class="opt-label-wrap"><span class="emoji">🤔</span>Nisam siguran/na, treba mi savet</div><div class="check"></div></div>
+        </div>
+        <div class="error-msg">Molimo izaberi jednu opciju.</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" onclick="goNext()">DALJE</button>
+        </div>
+      </div>
+
+      <!-- STEP 12: KONTAKT -->
+      <div class="step" data-step="12">
+        <div class="q-title">Poslednji korak — <span class="accent">kontakt podaci</span></div>
+        <div class="q-sub">Petar će ti se lično javiti u roku od 24h.</div>
+        <div class="field">
+          <label>Ime i prezime</label>
+          <input type="text" id="ime" placeholder="Marko Marković">
+        </div>
+        <div class="field">
+          <label>Broj telefona</label>
+          <input type="tel" id="telefon" placeholder="06X XXX XXXX">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="ime@email.com">
+        </div>
+        <div class="error-msg">Popuni ime i bar jedan način kontakta (telefon ili email).</div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" onclick="goBack()">←</button>
+          <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitForm()">POŠALJI PRIJAVU 🚀</button>
+        </div>
+      </div>
+
+      <!-- STEP 13: SUCCESS -->
+      <div class="step" data-step="13">
+        <div class="center-panel">
+          <div class="icon-circle">✅</div>
+          <div class="q-title">Prijava <span class="accent">uspešno poslata!</span></div>
+          <div class="q-sub">Hvala na poverenju. Petar pregleda svaku prijavu lično i javiće ti se u roku od 24h sa predlogom programa.</div>
+          <div class="trust-row">
+            <div><span class="dot"></span>rebiccoaching@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="footer-note">© Rebić Coaching — Petar Rebić · Đakovo / Online</div>
+</div>
+
+<script>
+(function(){
+  const TOTAL_STEPS = 12; // pitanja koraci (bez welcome i success)
+  let current = 0; // 0 = welcome
+  const answers = {};
+
+  const stepsEls = Array.from(document.querySelectorAll('.step'));
+  const stepNumEl = document.getElementById('stepNum');
+  const stepPercentEl = document.getElementById('stepPercent');
+  const barFill = document.getElementById('barFill');
+  const capL = document.getElementById('capL');
+  const capR = document.getElementById('capR');
+  const plateL = document.getElementById('plateL');
+  const plateR = document.getElementById('plateR');
+  const progressWrap = document.getElementById('progressWrap');
+
+  function showStep(idx){
+    stepsEls.forEach(s => s.classList.remove('active'));
+    const target = stepsEls.find(s => parseInt(s.dataset.step,10) === idx);
+    if(target) target.classList.add('active');
+
+    if(idx === 0 || idx === 13){
+      progressWrap.style.display = 'none';
+    } else {
+      progressWrap.style.display = 'block';
+      const pct = Math.round((idx / TOTAL_STEPS) * 100);
+      stepNumEl.textContent = idx;
+      stepPercentEl.textContent = pct + '%';
+      barFill.style.width = pct + '%';
+      const lit = pct > 15;
+      const litFull = pct >= 90;
+      capL.classList.toggle('on', idx >= 1);
+      plateL.classList.toggle('on', pct >= 25);
+      plateR.classList.toggle('on', pct >= 75);
+      capR.classList.toggle('on', litFull);
+    }
+  }
+
+  // opt selection (single-select cards)
+  document.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', (e) => {
+      const opt = e.target.closest('.opt');
+      if(!opt) return;
+      group.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers[group.dataset.field] = opt.dataset.value;
+      hideError(group.closest('.step'));
+
+      // conditional: povrede
+      if(group.dataset.field === 'povredeIzbor'){
+        const detalj = document.getElementById('povredeDetalj');
+        detalj.style.display = opt.dataset.value === 'Da, imam' ? 'block' : 'none';
+      }
+    });
+  });
+
+  function currentStepEl(){
+    return stepsEls.find(s => parseInt(s.dataset.step,10) === current);
+  }
+
+  function showError(stepEl){
+    const err = stepEl.querySelector('.error-msg');
+    if(err) err.classList.add('show');
+  }
+  function hideError(stepEl){
+    if(!stepEl) return;
+    const err = stepEl.querySelector('.error-msg');
+    if(err) err.classList.remove('show');
+  }
+
+  function validateStep(idx){
+    const stepEl = stepsEls.find(s => parseInt(s.dataset.step,10) === idx);
+    if(!stepEl) return true;
+
+    switch(idx){
+      case 1: return !!answers.cilj;
+      case 2: return !!answers.pol;
+      case 3: {
+        const v = parseInt(document.getElementById('godine').value, 10);
+        return v >= 14 && v <= 90;
+      }
+      case 4: {
+        const h = parseInt(document.getElementById('visina').value, 10);
+        const w = parseInt(document.getElementById('tezina').value, 10);
+        return h >= 120 && h <= 230 && w >= 30 && w <= 250;
+      }
+      case 5: return !!answers.iskustvo;
+      case 6: return !!answers.aktivnost;
+      case 7: return !!answers.problem;
+      case 8: return !!answers.rok;
+      case 9: return !!answers.povredeIzbor;
+      case 10: return !!answers.ishrana;
+      case 11: return !!answers.coaching;
+      case 12: {
+        const ime = document.getElementById('ime').value.trim();
+        const tel = document.getElementById('telefon').value.trim();
+        const mail = document.getElementById('email').value.trim();
+        return ime.length > 1 && (tel.length > 3 || mail.length > 3);
+      }
+      default: return true;
+    }
+  }
+
+  window.goNext = function(){
+    if(current >= 1 && current <= 12 && !validateStep(current)){
+      showError(currentStepEl());
+      return;
+    }
+    if(current === 12){ return; } // submit handled separately
+    current = Math.min(current + 1, 13);
+    showStep(current);
+  };
+
+  window.goBack = function(){
+    current = Math.max(current - 1, 0);
+    showStep(current);
+  };
+
+  window.submitForm = function(){
+    if(!validateStep(12)){
+      showError(currentStepEl());
+      return;
+    }
+    answers.godine = document.getElementById('godine').value;
+    answers.visina = document.getElementById('visina').value;
+    answers.tezina = document.getElementById('tezina').value;
+    answers.povredeOpis = document.getElementById('povredeOpis') ? document.getElementById('povredeOpis').value : '';
+    answers.ime = document.getElementById('ime').value.trim();
+    answers.telefon = document.getElementById('telefon').value.trim();
+    answers.email = document.getElementById('email').value.trim();
+    answers.datum = new Date().toISOString();
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'ŠALJEM...';
+
+    // ====== BACKEND HOOK ======
+    // Zameni URL ispod sa svojim Google Apps Script Web App URL-om ili Make.com webhook-om.
+    const ENDPOINT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+
+    fetch(ENDPOINT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(answers)
+    })
+    .catch(err => console.error('Greška pri slanju forme:', err))
+    .finally(() => {
+      current = 13;
+      showStep(current);
+    });
+  };
+
+  // Enter-key navigation
+  document.getElementById('rebicForm').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(current === 0){ goNext(); }
+      else if(current >= 1 && current <= 11){ goNext(); }
+      else if(current === 12){ submitForm(); }
+    }
+  });
+
+  showStep(current);
+})();
+</script>
+
+</body>
+</html>
